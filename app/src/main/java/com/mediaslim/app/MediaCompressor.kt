@@ -229,7 +229,7 @@ object MediaCompressor {
         db: HistoryDb
     ): CompressOutcome {
         if (!file.exists() || !file.canWrite()) {
-            return@withContext CompressOutcome.Failed("Không có quyền ghi file")
+            return CompressOutcome.Failed("Không có quyền ghi file")
         }
 
         val origSize = file.length()
@@ -240,7 +240,7 @@ object MediaCompressor {
             suspendCancellableCoroutine { cont ->
                 val videoEffects = mutableListOf<Effect>(
                     FrameDropEffect.createDefaultFrameDropEffect(VIDEO_TARGET_FPS),
-                    Presentation.createForShortSide(VIDEO_SHORT_SIDE)
+                    Presentation.createForHeight(VIDEO_SHORT_SIDE)
                 )
 
                 val editedItem = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(file)))
